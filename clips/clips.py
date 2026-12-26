@@ -1,4 +1,4 @@
-"""Makes the MP3s in sounds/ from what the instruments themselves have played. First build and run tone.cpp and palace.cpp, giving build/tone.f32 and build/palace.f32."""
+"""Makes the MP3s in sounds/ from what the instruments themselves have played. First build and run tone.cpp, palace.cpp and shade.cpp, giving build/tone.f32, build/palace.f32 and build/shade.f32."""
 import numpy as np, soundfile as sf
 from pathlib import Path
 from scipy.signal import resample_poly
@@ -23,3 +23,4 @@ finish('piano', wav('TARDIS Piano/build/checks/groans.wav'))
 finish('plucked', wav('Plucked Sound/build/checks/10.wav'))
 finish('1022', raw('tone.f32', 1), .05)
 finish('palace', raw('palace.f32', 2), 1.5)
+finish('lampshade', raw('shade.f32', 2), 2.5)
