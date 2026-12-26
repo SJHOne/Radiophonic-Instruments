@@ -35,6 +35,12 @@ img{display:block;max-width:100%;height:auto;border-radius:4px;box-shadow:0 2px 
 .links a{padding:10px 0}
 .links .key{background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:4px;box-shadow:inset 0 1px 0 #fff5,0 3px 0 #7c1409}
 .links .key:hover{filter:brightness(1.08)}.links .key:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff5,0 1px 0 #7c1409}
+.hear{display:flex;align-items:center;gap:18px;margin-top:4px}
+.hear button{flex:none;display:flex;align-items:center;gap:10px;min-width:104px;min-height:48px;padding:0 18px;border:0;border-radius:4px;background:#f3ead0;color:var(--ink);font:700 17px/1 Cabin,"Gill Sans",sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 0 #a5976f,0 4px 6px #0005}
+.hear button:hover{background:#fbf5e2}.hear button:focus-visible{outline:3px solid var(--red);outline-offset:3px}.hear .on,.hear button:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #0003,0 1px 0 #a5976f}.hear .on{background:#f0b23c}
+.hear svg{width:16px;height:16px}.hear .halt,.hear .on .go{display:none}.hear .on .halt{display:block}
+.cap{flex:1;max-width:320px;font-size:15.5px;line-height:1.35}
+progress{display:block;width:100%;height:5px;margin-top:7px;appearance:none;border:0;border-radius:3px;overflow:hidden;background:#8886}progress::-webkit-progress-bar{background:#8886}progress::-webkit-progress-value{background:var(--red)}progress::-moz-progress-bar{background:var(--red)}.tape progress::-webkit-progress-value{background:#f0b23c}.tape progress::-moz-progress-bar{background:#f0b23c}
 .wait{justify-self:start;border:2px solid;border-radius:4px;padding:7px 14px;font-weight:600}
 .main{display:grid;gap:28px}.main .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:end}.main .top>div{display:grid;gap:14px}
 .pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pages figure{margin:0;display:grid;gap:10px;align-content:start}figcaption{font-size:15.5px;line-height:1.4}
@@ -81,4 +87,17 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 <div><h2>How finished they are</h2><p>These are early versions. Each passes its own tests, but they’ve had little use in real projects. If something goes wrong, report it on that instrument’s GitHub page.</p></div>
 </div></section>
 <footer class="band"><div><p>Made by Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3.<br>Music you make with it is entirely yours.</p><p style="margin-top:12px">These are independent tributes. They are not made or endorsed by the BBC, the Daphne Oram Trust or Brüel &amp; Kjær.</p></div></footer>
-</body></html>
+<script>
+{
+  // One clip at a time. Nothing is fetched until a button is pressed.
+  const sound = new Audio(); let now = null;
+  const stop = () => { if (!now) return; now.classList.remove('on'); now.querySelector('span').textContent = 'Play'; now.closest('.hear').querySelector('progress').value = 0; now = null; };
+  sound.addEventListener('ended', stop);
+  sound.addEventListener('timeupdate', () => { if (now && sound.duration) now.closest('.hear').querySelector('progress').value = sound.currentTime / sound.duration; });
+  document.querySelectorAll('[data-sound]').forEach(b => b.addEventListener('click', () => {
+    const same = now === b; sound.pause(); stop(); if (same) return;
+    now = b; b.classList.add('on'); b.querySelector('span').textContent = 'Stop'; sound.src = b.dataset.sound;
+    sound.play().catch(e => { if (e.name !== 'AbortError' && now === b) { stop(); b.querySelector('span').textContent = 'No sound'; } });
+  }));
+}
+</script></body></html>
