@@ -30,10 +30,10 @@ instruments = [
          line='One pure tone, and a very large dial.',
          text='A beat frequency oscillator of the kind found on laboratory benches, and in the Radiophonic Workshop. Sweep it, wobble it, or play it from the keyboard. A second version works as an effect on other sounds.',
          after='After the Brüel & Kjær Type 1022, from its instruction manual.', alt='An aluminium panel with a large round frequency dial, a meter and black knobs'),
-    dict(repo='Crystal-Palace', name='Crystal Palace', image='palace', sound='Sixteen tones, slow, then fast, then slow', size=(980, 720), manual=None, field='egg',
+    dict(repo='Crystal-Palace', name='Crystal Palace', image='palace', sound='Sixteen tones, slow, then fast, then slow', size=(1400, 831), manual='Crystal Palace Manual', field='egg',
          line='Sixteen sounds, and a motor to stir them.',
-         text='A pickup turns past sixteen inputs and hears each in passing. Slowly, chords melt into one another. Quickly, they flutter and blur. It has the weight of a real motor, so it takes time to gather speed.',
-         after='After the machine built by Dave Young.', alt='A ring of sixteen numbered inputs with a turning pickup in the middle'),
+         text='A metal vane turns past sixteen inputs and hears each in passing. Slowly, chords melt into one another. Quickly, they flutter and blur. It has the weight of a real motor, so it takes time to gather speed.',
+         after='After the machine built by Dave Young.', alt='A clear box seen from above: sixteen sockets wired to a drum of coloured vanes, with a brass vane turning past them and a pen nib resting on its shaft'),
 ]
 
 public = None
