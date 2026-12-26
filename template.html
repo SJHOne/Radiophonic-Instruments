@@ -45,9 +45,10 @@ progress{display:block;width:100%;height:5px;margin-top:7px;appearance:none;bord
 .main{display:grid;gap:28px}.main .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:end}.main .top>div{display:grid;gap:14px}
 .pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pages figure{margin:0;display:grid;gap:10px;align-content:start}figcaption{font-size:15.5px;line-height:1.4}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}.notes h2{font-size:24px;margin-bottom:8px}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px clamp(24px,4vw,64px)}.why>div{display:grid;gap:16px;font-size:20px;line-height:1.5;max-width:34em}.why .name{font-weight:700}
 footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:820px){.pair,section:nth-of-type(odd) .pair,.main .top,.notes{grid-template-columns:minmax(0,1fr)}section:nth-of-type(odd) .pair img{order:0}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{width:150%;margin-left:-25%}}
+@media(max-width:820px){.pair,section:nth-of-type(odd) .pair,.main .top,.notes,.why{grid-template-columns:minmax(0,1fr)}section:nth-of-type(odd) .pair img{order:0}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{width:150%;margin-left:-25%}}
 </style></head><body>
 <header class="band hero egg"><div class="say">
 <h1>Instruments from the age of tape</h1>
@@ -86,6 +87,10 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 <div><h2>To install a plugin</h2><p>Download the zip and copy the .vst3 folder inside it to %LOCALAPPDATA%\Programs\Common\VST3. Then start your music program. The Studio has its own installer.</p></div>
 <div><h2>How finished they are</h2><p>These are early versions. Each passes its own tests, but they’ve had little use in real projects. If something goes wrong, or you have an idea, please <a href="https://github.com/SJHOne/Radiophonic-Instruments/issues">write it on this page’s GitHub</a>. You’ll need a free GitHub account.</p></div>
 </div></section>
+<section class="band tape"><div class="why"><h2>Why I made these</h2>
+<div><p>I’ve been tinkering with this for decades. Many years ago I bought several real tape machines, along with the tools for cutting and editing tape, but I never had the time to do all of the work by hand.</p>
+<p>Making software versions, with the help of Claude, an AI made by Anthropic, has let me complete something I started long ago. It has given me some closure.</p>
+<p class="name">Stephen Hobley</p></div></div></section>
 <footer class="band"><div><p>Made by Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3.<br>Music you make with it is entirely yours.</p><p style="margin-top:12px">These are independent tributes. They are not made or endorsed by the BBC, the Daphne Oram Trust or Brüel &amp; Kjær.</p></div></footer>
 <script>
 {
