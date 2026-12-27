@@ -18,6 +18,7 @@ def finish(name, x, fade=.6):
 gap = np.zeros((int(.25 * R), 1))
 finish('studio', wav('RadiophonicStudio/demo/starter pieces/2 eight-track piece.wav', 1.9))
 for tune, end in (('jingle', .6), ('tide', 3)): finish('studio-' + tune, wav(f'RadiophonicStudio/build/web_tunes/{tune}.wav'), end)      # the Studio's web_tunes program makes these
+finish('studio-doctor', wav('Full Theme/Second piece/The Doctor Is Out.wav'), 3)
 finish('oramics', wav('Oramics Machine/demo/2 four lines, as if built up on tape.wav'))
 finish('sting', np.concatenate([wav('Sting Machine/build/checks/E9 noise and buzz.wav', 0, 5), gap, wav('Sting Machine/build/checks/E8 low buzz.wav')]))
 finish('piano', wav('TARDIS Piano/build/checks/groans.wav'))

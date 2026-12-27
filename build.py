@@ -12,7 +12,8 @@ here, user = Path(__file__).parent, 'https://github.com/SJHOne/'
 studio = dict(repo='Radiophonic-Studio', name='Radiophonic Studio', image='studio', manual='Radiophonic Studio Manual', tunes=[      # file, title, what it is
     ('studio', 'Eight-track piece', 'Lampshade, string and bottle, from the starter set'),
     ('studio-jingle', 'Nine o’clock jingle', 'Bright and brisk, for a schools programme that never was'),
-    ('studio-tide', 'Low tide', 'Wind, clouds of oscillators and a distant signal')])
+    ('studio-tide', 'Low tide', 'Wind, clouds of oscillators and a distant signal'),
+    ('studio-doctor', 'The Doctor Is Out', 'Rolling strings, reed and sliding oscillator, played by seven of the plugins and mixed in the Studio')])
 instruments = [
     dict(repo='Oramics-Machine', name='Oramics Machine', image='oramics', sound='Four drawn lines, played together', size=(1400, 1000), manual='Oramics Machine Manual', field='stone',
          line='Draw the sound, then play the drawing.',
