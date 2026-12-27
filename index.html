@@ -38,6 +38,7 @@ img{display:block;max-width:100%;height:auto;border-radius:4px;box-shadow:0 2px 
 .links a{padding:10px 0}
 .links .key{background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:4px;box-shadow:inset 0 1px 0 #fff5,0 3px 0 #7c1409}
 .links .key:hover{filter:brightness(1.08)}.links .key:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff5,0 1px 0 #7c1409}
+.send .links{margin-top:14px}.links button{border:0;font:700 17px/1.55 Cabin,"Gill Sans",sans-serif;cursor:pointer}.links .plain{padding:11px 0;background:none;color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.2em}.links button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .hear{display:flex;align-items:center;gap:18px;margin-top:4px}
 .hear button{flex:none;display:flex;align-items:center;gap:10px;min-width:104px;min-height:48px;padding:0 18px;border:0;border-radius:4px;background:#f3ead0;color:var(--ink);font:700 17px/1 Cabin,"Gill Sans",sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 0 #a5976f,0 4px 6px #0005}
 .hear button:hover{background:#fbf5e2}.hear button:focus-visible{outline:3px solid var(--red);outline-offset:3px}.hear .on,.hear button:active{transform:translateY(2px);box-shadow:inset 0 2px 3px #0003,0 1px 0 #a5976f}.hear .on{background:#f0b23c}
@@ -63,7 +64,8 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 </style></head><body>
 <header class="band hero egg"><div class="say">
 <h1>Instruments from the age of tape</h1>
-<p>Software instruments for Windows, after the oscillators, tape machines and scraped pianos of 1960s electronic sound. They’re all free.</p></div>
+<p>Software instruments for Windows, after the oscillators, tape machines and scraped pianos of 1960s electronic sound. They’re all free.</p>
+<div class="send" hidden><p>You can listen here, but you’ll need a Windows PC to play them.</p><div class="links"><button class="key" type="button">Send this link to my computer</button><button class="plain" type="button">Copy the link</button></div></div></div>
 <svg viewBox="0 0 1200 400" aria-hidden="true">
 <defs>
 <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f2"/><stop offset="1" stop-color="#a9afac"/></linearGradient>
@@ -151,9 +153,21 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 <dialog class="big" aria-labelledby="big-name"><div class="bar"><p id="big-name"></p><button type="button">Close</button></div><div class="view"><img alt=""></div></dialog>
 <script>
 {
+  const count = what => window.goatcounter?.count?.({ path: what, title: what, event: true });      // does nothing if the counter is blocked
+  // On a telephone or a tablet: a way to come back to the page on a computer. The visitor's own apps do the sending, so no address is ever asked for here.
+  const send = document.querySelector('.send'), agent = navigator.userAgent;
+  if (/Android|iPhone|iPad|iPod|Mobile/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) {
+    const [share, copy] = send.querySelectorAll('button'), url = document.querySelector('[rel=canonical]').href, title = 'Radiophonic instruments, free for Windows'; send.hidden = false;
+    const mail = () => { location.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(url); };
+    share.addEventListener('click', () => { count('Send to my computer'); if (navigator.share) navigator.share({ title, url }).catch(e => { if (e.name !== 'AbortError') mail(); }); else mail(); });
+    copy.addEventListener('click', async () => {
+      count('Copy the link'); let done = true;
+      try { await navigator.clipboard.writeText(url); } catch { const box = document.createElement('textarea'); box.value = url; box.readOnly = true; box.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(box); box.select(); done = document.execCommand('copy'); box.remove(); }
+      copy.textContent = done ? 'Copied' : url.replace(/^https:|\//g, m => m === '/' ? m : '').replace(/^\/\/|\/$/g, ''); if (done) setTimeout(() => { copy.textContent = 'Copy the link'; }, 2500);
+    });
+  }
   // One clip at a time. Nothing is fetched until a button is pressed.
   const sound = new Audio(); let now = null;
-  const count = what => window.goatcounter?.count?.({ path: what, title: what, event: true });      // does nothing if the counter is blocked
   const stop = () => { if (!now) return; now.classList.remove('on'); now.querySelector('span').textContent = 'Play'; now.closest('.hear').querySelector('progress').value = 0; now = null; };
   sound.addEventListener('ended', () => { if (now) count('Heard to the end: ' + now.dataset.name); stop(); });
   sound.addEventListener('timeupdate', () => { if (now && sound.duration) now.closest('.hear').querySelector('progress').value = sound.currentTime / sound.duration; });
