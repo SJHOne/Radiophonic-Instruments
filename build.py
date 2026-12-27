@@ -56,17 +56,17 @@ is_open = lambda p: public is None or p['repo'] in public
 
 def links(p):
     n, at = html.escape(p['name']), user + p['repo']
-    out = [f'<a class="key" href="{at}/releases/latest">Download<span class="hide"> {n}</span></a>'] if is_open(p) else ['<span class="wait">Not released yet</span>']
-    if p['manual']: out.append(f'<a href="manuals/{quote(p["manual"])}.pdf">Manual<span class="hide"> for {n}</span></a>')
-    if is_open(p): out += [f'<a href="{at}">Source code<span class="hide"> for {n}</span></a>', f'<a href="{at}/releases">All releases<span class="hide"> of {n}</span></a>']
+    out = [f'<a class="key" href="{at}/releases/latest" data-goatcounter-click="Download: {n}">Download<span class="hide"> {n}</span></a>'] if is_open(p) else ['<span class="wait">Not released yet</span>']
+    if p['manual']: out.append(f'<a href="manuals/{quote(p["manual"])}.pdf" data-goatcounter-click="Manual: {n}">Manual<span class="hide"> for {n}</span></a>')
+    if is_open(p): out += [f'<a href="{at}" data-goatcounter-click="Source code: {n}">Source code<span class="hide"> for {n}</span></a>', f'<a href="{at}/releases" data-goatcounter-click="All releases: {n}">All releases<span class="hide"> of {n}</span></a>']
     return '<p class="links">' + ''.join(out) + '</p>'
 
 def player(p):
-    return f'''<p class="hear"><button type="button" data-sound="sounds/{p['image']}.mp3"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 2.5v15L17 10z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play</span><span class="hide"> {html.escape(p['name'])}</span></button><span class="cap">{html.escape(p['sound'])}<progress max="1" value="0" aria-hidden="true"></progress></span></p>'''
+    return f'''<p class="hear"><button type="button" data-sound="sounds/{p['image']}.mp3" data-name="{html.escape(p['name'])}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 2.5v15L17 10z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play</span><span class="hide"> {html.escape(p['name'])}</span></button><span class="cap">{html.escape(p['sound'])}<progress max="1" value="0" aria-hidden="true"></progress></span></p>'''
 
 def show(p):
     w, h = p['size']; e = html.escape
-    return f'''<section class="band {p['field']}" id="{p['image']}"><div class="pair">
+    return f'''<section class="band {p['field']}" id="{p['image']}" data-seen="{e(p['name'])}"><div class="pair">
 <img src="images/{p['image']}.jpg" width="{w}" height="{h}" loading="lazy" alt="{e(p['alt'])}">
 <div><h2>{e(p['name'])}</h2><p class="line">{e(p['line'])}</p><p>{e(p['text'])}</p><p class="after">{e(p['after'])}</p>{player(p)}{links(p)}</div>
 </div></section>'''
