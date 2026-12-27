@@ -9,7 +9,10 @@ from urllib.parse import quote
 from pathlib import Path
 here, user = Path(__file__).parent, 'https://github.com/SJHOne/'
 
-studio = dict(repo='Radiophonic-Studio', name='Radiophonic Studio', image='studio', sound='The eight-track starter piece, mixed on the console', manual='Radiophonic Studio Manual')
+studio = dict(repo='Radiophonic-Studio', name='Radiophonic Studio', image='studio', manual='Radiophonic Studio Manual', tunes=[      # file, title, what it is
+    ('studio', 'Eight-track piece', 'Lampshade, string and bottle, from the starter set'),
+    ('studio-jingle', 'Nine o’clock jingle', 'Bright and brisk, for a schools programme that never was'),
+    ('studio-tide', 'Low tide', 'Wind, clouds of oscillators and a distant signal')])
 instruments = [
     dict(repo='Oramics-Machine', name='Oramics Machine', image='oramics', sound='Four drawn lines, played together', size=(1400, 1000), manual='Oramics Machine Manual', field='stone',
          line='Draw the sound, then play the drawing.',
@@ -67,7 +70,12 @@ def links(p):
     return '<p class="links">' + ''.join(out) + '</p>'
 
 def player(p):
-    return f'''<p class="hear"><button type="button" data-sound="sounds/{p['image']}.mp3" data-name="{html.escape(p['name'])}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 2.5v15L17 10z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play</span><span class="hide"> {html.escape(p['name'])}</span></button><span class="cap">{html.escape(p['sound'])}<progress max="1" value="0" aria-hidden="true"></progress></span></p>'''
+    """A button for its clip, or for each of its tunes."""
+    if 'tunes' not in p: return button(p['image'], p['name'], html.escape(p['sound']))
+    return '<div class="tunes" role="group" aria-label="Pieces made in it"><p>Choose a piece to hear:</p>' + ''.join(button(file, f"{p['name']}, {title}", f'<b>{html.escape(title)}</b>{html.escape(about)}') for file, title, about in p['tunes']) + '</div>'
+
+def button(file, name, caption):
+    return f'''<p class="hear"><button type="button" data-sound="sounds/{file}.mp3" data-name="{html.escape(name)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M5 2.5v15L17 10z"/><path class="halt" d="M4 4h12v12H4z"/></svg><span>Play</span><span class="hide"> {html.escape(name)}</span></button><span class="cap">{caption}<progress max="1" value="0" aria-hidden="true"></progress></span></p>'''
 
 def show(p):
     w, h = p['size']; e = html.escape
@@ -77,7 +85,7 @@ def show(p):
 </div></section>'''
 
 page = (here / 'template.html').read_text(encoding='utf8')
-page = page.replace('{{studio}}', player(studio) + links(studio)).replace('{{instruments}}', '\n'.join(map(show, instruments))).replace('{{index}}', ''.join(f'<a href="#{p["image"]}">{html.escape(p["name"])}</a>' for p in instruments))
+page = page.replace('{{studio}}', links(studio)).replace('{{tunes}}', player(studio)).replace('{{instruments}}', '\n'.join(map(show, instruments))).replace('{{index}}', ''.join(f'<a href="#{p["image"]}">{html.escape(p["name"])}</a>' for p in instruments))
 for p in [studio] + instruments:                                   # the newest manuals, where the instruments' own folders are here
     for made in here.parent.glob(f'*/manual/{p["manual"]}.pdf'): shutil.copyfile(made, here / 'manuals' / made.name)
 # Each picture's address ends in its checksum, so that a browser never shows an old copy it has kept.

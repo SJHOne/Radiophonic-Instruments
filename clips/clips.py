@@ -14,9 +14,10 @@ def finish(name, x, fade=.6):
     x = x * min(10 ** (-17 / 20) / np.sqrt(e.mean()), .85 / np.abs(x).max())
     sf.write(here / 'sounds' / f'{name}.mp3', x, R, format='MP3', subtype='MPEG_LAYER_III', compression_level=.35)
     y, _ = sf.read(here / 'sounds' / f'{name}.mp3', always_2d=True); f = (here / 'sounds' / f'{name}.mp3').stat().st_size
-    print(f'{name:9}{len(y) / R:5.1f} s  peak {np.abs(y).max():.2f}  rms {20 * np.log10(np.sqrt((y ** 2).mean())):.0f} dB  {f // 1024} KB  {y.shape[1]} ch')
+    print(f'{name:13}{len(y) / R:5.1f} s  peak {np.abs(y).max():.2f}  rms {20 * np.log10(np.sqrt((y ** 2).mean())):.0f} dB  {f // 1024} KB  {y.shape[1]} ch')
 gap = np.zeros((int(.25 * R), 1))
 finish('studio', wav('RadiophonicStudio/demo/starter pieces/2 eight-track piece.wav', 1.9))
+for tune, end in (('jingle', .6), ('tide', 3)): finish('studio-' + tune, wav(f'RadiophonicStudio/build/web_tunes/{tune}.wav'), end)      # the Studio's web_tunes program makes these
 finish('oramics', wav('Oramics Machine/demo/2 four lines, as if built up on tape.wav'))
 finish('sting', np.concatenate([wav('Sting Machine/build/checks/E9 noise and buzz.wav', 0, 5), gap, wav('Sting Machine/build/checks/E8 low buzz.wav')]))
 finish('piano', wav('TARDIS Piano/build/checks/groans.wav'))
