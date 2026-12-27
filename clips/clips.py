@@ -1,4 +1,4 @@
-"""Makes the MP3s in sounds/ from what the instruments themselves have played. First build and run tone.cpp, palace.cpp and shade.cpp, giving build/tone.f32, build/palace.f32 and build/shade.f32."""
+"""Makes the MP3s in sounds/ from what the instruments themselves have played. First build and run tone.cpp, palace.cpp, shade.cpp and reed.cpp, giving build/tone.f32, build/palace.f32, build/shade.f32 and build/reed.f32."""
 import numpy as np, soundfile as sf
 from pathlib import Path
 from scipy.signal import resample_poly
@@ -24,3 +24,6 @@ finish('plucked', wav('Plucked Sound/build/checks/10.wav'))
 finish('1022', raw('tone.f32', 1), .05)
 finish('palace', raw('palace.f32', 2), 1.5)
 finish('lampshade', raw('shade.f32', 2), 2.5)
+finish('reed', raw('reed.f32', 2), 2.5)
+spangles = lambda name, a, b: wav(f'The Spangulator/build/checks/after/Plugin {name}.wav', a, b)
+finish('spangulator', np.concatenate([spangles('1 One cluster, as measured', 0, 2.6), spangles('4 Up, down, there and back, scattered', 0, 9.6), spangles('5 Four ladders in tune', 0, 10.5)]), 1)

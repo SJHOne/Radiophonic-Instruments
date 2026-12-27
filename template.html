@@ -24,8 +24,8 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .turn{animation:turn 14s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes turn{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.turn{animation:none}html{scroll-behavior:auto}}
-nav{background:var(--ink);color:var(--pale);display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;padding:6px max(5vw,18px)}
-nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav{background:var(--ink);color:var(--pale);text-align:center;text-wrap:balance;padding:6px max(5vw,18px)}
+nav a{display:inline-block;margin:0 14px;padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 .pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
 .pair>div{display:grid;gap:14px}
 section:nth-of-type(odd) .pair{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}section:nth-of-type(odd) .pair img{order:1}
