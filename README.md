@@ -3,7 +3,7 @@
 The web page that describes all the instruments and links to their releases, manuals and source. Plain HTML, with nothing loaded from anywhere else but the visit counter.
 
 - **To look at it:** open `index.html`.
-- **To change it:** the instruments are listed in `build.py`, and the rest of the page is `template.html`. Then run `python build.py`.
+- **To change it:** the instruments are listed in `build.py`, in their groups, and the rest of the page is `template.html`. Then run `python build.py`.
 - **The sounds:** each clip in `sounds/` was played by the instrument's own engine, with no recordings of anyone else's work. The Studio has three, for the visitor to choose from: two of them are made by its own `web_tunes` program (`tests/web_tunes.cpp` there). `clips/clips.py` cuts and levels them. To use another, put an MP3 of the same name in `sounds/` and change its caption in `build.py`.
 
 ## Counting visits

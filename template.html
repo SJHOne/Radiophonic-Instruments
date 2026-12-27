@@ -10,9 +10,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--egg);color:var(--ink);font:17px/1.55 Cabin,"Gill Sans","Gill Sans MT",Calibri,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0}h1,h2{line-height:1.05;text-wrap:balance}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.05;text-wrap:balance}
 h1{font-size:clamp(38px,5.4vw,68px);font-weight:700;letter-spacing:-.02em}
-h2{font-size:clamp(32px,3.6vw,46px);font-weight:700;letter-spacing:-.01em}
+h2,h3{font-size:clamp(32px,3.6vw,46px);font-weight:700;letter-spacing:-.01em}
 a{color:inherit;text-underline-offset:.2em}
 a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
@@ -27,6 +27,8 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.turn{animation:none}html{scroll-behavior:auto}}
 nav{background:var(--ink);color:var(--pale);text-align:center;text-wrap:balance;padding:6px max(5vw,18px)}
 nav a{display:inline-block;margin:0 14px;padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav p{padding:2px 0}nav p+p{border-top:1px solid #f7f3e626}nav b{display:inline-block;margin:0 14px;color:#f0b23c}
+.group{background:var(--ink);color:var(--pale);padding-block:clamp(32px,4vw,56px)}.group>div{display:grid;gap:12px}.group h2{font-size:clamp(38px,4.6vw,58px)}.group p{max-width:34em;font-size:20px;line-height:1.45}
 .pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
 .pair>div{display:grid;gap:14px}
 section:nth-of-type(odd) .pair{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}section:nth-of-type(odd) .pair img{order:1}
@@ -77,7 +79,7 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 <g fill="url(#m)"><circle cx="188" cy="348" r="15"/><circle cx="998" cy="348" r="15"/></g><g fill="#201d1b"><circle cx="188" cy="348" r="5"/><circle cx="998" cy="348" r="5"/></g>
 <rect x="478" y="292" width="244" height="76" rx="6" fill="#33464a"/><g fill="url(#m)"><rect x="500" y="304" width="54" height="52" rx="4"/><rect x="573" y="304" width="54" height="52" rx="4"/><rect x="646" y="304" width="54" height="52" rx="4"/></g><g fill="#201d1b"><rect x="525" y="304" width="4" height="52"/><rect x="598" y="304" width="4" height="52"/><rect x="671" y="304" width="4" height="52"/></g><circle cx="540" cy="314" r="4" fill="#c62a1c"/>
 </svg></header>
-<nav aria-label="Instruments"><a href="#studio">Radiophonic Studio</a>{{index}}</nav>
+<nav aria-label="Instruments">{{index}}</nav>
 <main>
 <div class="band tape" id="studio" data-seen="Radiophonic Studio"><div class="main">
 <div class="top"><div><h2>Radiophonic Studio</h2><p class="line">A whole tape studio of the 1960s, to work the way they did.</p><p>Three tape machines, an eight-track, twelve oscillators, a wall of treatments and a console. Record a sound, change its speed, cut it with a razor blade, join it into a loop, and build up the layers. It runs on its own, or as a plugin inside any VST3 host.</p>{{studio}}</div>
