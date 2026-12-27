@@ -29,7 +29,7 @@ instruments = [
          after='After the plucked strings of Delia Derbyshire and Dick Mills.', alt='A steel wire stretched along a folded metal plate, with panels of knobs below'),
     dict(repo='Lampshade-Oscillator', name='Lampshade Oscillator', image='lampshade', sound='The strike, a tune without strikes, then the oscillators', size=(1400, 1005), manual='Lampshade Oscillator Manual', field='egg',
          line='Hit a lampshade. Then take away the hit.',
-         text='Strike an enamel shade and fade up into the ringing. Then rebuild it on twelve oscillators, one for each of its strongest tones, and let them drift. There’s a wine glass, a bell, a brake drum and more to strike as well.',
+         text='Strike an enamel shade and fade up into the ringing. Then rebuild it on twelve oscillators, one for each of its strongest tones, and let them drift. There’s a wine glass, a bell, a gong, an orchestral cymbal and more to strike as well.',
          after='After Delia Derbyshire’s green lampshade, in Blue Veils and Golden Sands.', alt='A green enamel lampshade with a soft beater, beside twelve faders with a lamp above each'),
     dict(repo='Blown-Reed', name='Blown Reed', image='reed', sound='Plain, then with the bass filtered away, then over a drone', size=(1400, 899), manual='Blown Reed Manual', field='tape',
          line='Your left hand does the breathing.',
