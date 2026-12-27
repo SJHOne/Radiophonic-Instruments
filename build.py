@@ -3,6 +3,7 @@
     python build.py          the page for everyone. It asks GitHub which repositories are public; the rest have no links to GitHub
     python build.py --all    every link, private or not, in all.html: only for looking at here
 """
+import hashlib, re
 import html, json, shutil, subprocess, sys
 from urllib.parse import quote
 from pathlib import Path
@@ -75,6 +76,8 @@ page = (here / 'template.html').read_text(encoding='utf8')
 page = page.replace('{{studio}}', player(studio) + links(studio)).replace('{{instruments}}', '\n'.join(map(show, instruments))).replace('{{index}}', ''.join(f'<a href="#{p["image"]}">{html.escape(p["name"])}</a>' for p in instruments))
 for p in [studio] + instruments:                                   # the newest manuals, where the instruments' own folders are here
     for made in here.parent.glob(f'*/manual/{p["manual"]}.pdf'): shutil.copyfile(made, here / 'manuals' / made.name)
+# Each picture's address ends in its checksum, so that a browser never shows an old copy it has kept.
+page = re.sub(r'"(images/[\w-]+\.jpg)"', lambda m: f'"{m[1]}?{hashlib.sha256((here / m[1]).read_bytes()).hexdigest()[:8]}"', page)
 to = 'index.html' if public is not None else 'all.html'
 (here / to).write_text(page, encoding='utf8', newline='\n')
 print(to, 'made:', 'every link shown' if public is None else 'links only for ' + ', '.join(p['name'] for p in [studio] + instruments if is_open(p)))
