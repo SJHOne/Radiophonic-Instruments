@@ -47,6 +47,13 @@ progress{display:block;width:100%;height:5px;margin-top:7px;appearance:none;bord
 .pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.pages figure{margin:0;display:grid;gap:10px;align-content:start}figcaption{font-size:15.5px;line-height:1.4}
 .notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}.notes h2{font-size:24px;margin-bottom:8px}
 .why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px clamp(24px,4vw,64px)}.why>div{display:grid;gap:16px;font-size:20px;line-height:1.5;max-width:34em}.why .name{font-weight:700}
+.zoom{display:block;border-radius:4px;cursor:zoom-in}.zoom img{transition:filter .15s}.zoom:hover img{filter:brightness(1.12)}.tape .zoom:focus-visible{outline-color:#f0b23c}
+.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#17110ef2;color:var(--pale)}.big[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}.big::backdrop{background:#17110e99}
+.big .bar{display:flex;align-items:center;gap:16px;padding:10px 18px}.big .bar p{flex:1;font-size:17px;line-height:1.3}
+.big button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#f3ead0;color:var(--ink);font:700 16px/1 Cabin,"Gill Sans",sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 3px 0 #a5976f}.big button:hover{background:#fbf5e2}.big button:focus-visible{outline:3px solid #f0b23c;outline-offset:3px}
+.big .view{display:flex;overflow:auto;padding:0 18px 18px;overscroll-behavior:contain}.big img{margin:auto;flex:none;width:min(100%,(100dvh - 90px)*1.535,1980px);max-width:none;cursor:zoom-out;box-shadow:none}
+html:has(.big[open]){overflow:hidden}
+@media(max-width:820px){.big img{width:max(100%,900px)}}
 footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 .hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:820px){.pair,section:nth-of-type(odd) .pair,.main .top,.notes,.why{grid-template-columns:minmax(0,1fr)}section:nth-of-type(odd) .pair img{order:0}.pages{grid-template-columns:repeat(2,minmax(0,1fr))}.hero svg{width:150%;margin-left:-25%}}
@@ -76,10 +83,10 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 <p>Three tape machines, an eight-track, twelve oscillators, a wall of treatments and a console. Record a sound, change its speed, cut it with a razor blade, join it into a loop, and build up the layers. It runs on its own, or as a plugin inside any VST3 host.</p></div>
 <img src="images/studio-tape.jpg" width="1980" height="1290" alt="Three tape machines with loops on them, above an editing block with a tape marked for cutting">
 <div class="pages">
-<figure><img src="images/studio-sounds.jpg" width="900" height="586" loading="lazy" alt="Twelve oscillators with dials, and a keyboard"><figcaption>Twelve oscillators, white noise and a keying unit</figcaption></figure>
-<figure><img src="images/studio-treat.jpg" width="900" height="586" loading="lazy" alt="A jackfield full of coloured cords"><figcaption>A jackfield, to connect anything to anything</figcaption></figure>
-<figure><img src="images/studio-console.jpg" width="900" height="586" loading="lazy" alt="A mixing console with rows of faders and a meter"><figcaption>A console with plate, drum and room echo</figcaption></figure>
-<figure><img src="images/studio-eight.jpg" width="900" height="586" loading="lazy" alt="Eight tracks of sound side by side on brown tape"><figcaption>An eight-track, for building long pieces</figcaption></figure>
+<figure><a class="zoom" href="images/studio-sounds-large.jpg" aria-haspopup="dialog"><img src="images/studio-sounds.jpg" width="900" height="586" loading="lazy" alt="Twelve oscillators with dials, and a keyboard"></a><figcaption>Twelve oscillators, white noise and a keying unit</figcaption></figure>
+<figure><a class="zoom" href="images/studio-treat-large.jpg" aria-haspopup="dialog"><img src="images/studio-treat.jpg" width="900" height="586" loading="lazy" alt="A jackfield full of coloured cords"></a><figcaption>A jackfield, to connect anything to anything</figcaption></figure>
+<figure><a class="zoom" href="images/studio-console-large.jpg" aria-haspopup="dialog"><img src="images/studio-console.jpg" width="900" height="586" loading="lazy" alt="A mixing console with rows of faders and a meter"></a><figcaption>A console with plate, drum and room echo</figcaption></figure>
+<figure><a class="zoom" href="images/studio-eight-large.jpg" aria-haspopup="dialog"><img src="images/studio-eight.jpg" width="900" height="586" loading="lazy" alt="Eight tracks of sound side by side on brown tape"></a><figcaption>An eight-track, for building long pieces</figcaption></figure>
 </div></div></div>
 <section class="band stone" id="oramics" data-seen="Oramics Machine"><div class="pair">
 <img src="images/oramics.jpg" width="1400" height="1000" loading="lazy" alt="Ten drawn films under a reading bar, with four hand-drawn wave slides below">
@@ -128,6 +135,7 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
 <p>Creating software versions, with the help of Claude, Anthropic’s AI, has finally allowed me to bring that long-standing ambition to life. In a way, it feels like completing something I started many years ago — and finding a little closure along the way.</p>
 <p class="name">Stephen Hobley</p></div></div></section>
 <footer class="band"><div><p>Made by Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3.<br>Music you make with it is entirely yours.</p><p style="margin-top:12px">These are independent tributes. They are not made or endorsed by the BBC, the Daphne Oram Trust or Brüel &amp; Kjær.</p><p style="margin-top:12px">Visits and button presses are counted with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, without cookies and without storing who you are.</p></div></footer>
+<dialog class="big" aria-labelledby="big-name"><div class="bar"><p id="big-name"></p><button type="button">Close</button></div><div class="view"><img alt=""></div></dialog>
 <script>
 {
   // One clip at a time. Nothing is fetched until a button is pressed.
@@ -141,6 +149,15 @@ footer{background:var(--ink);color:var(--pale)}footer p{max-width:62em}
     now = b; b.classList.add('on'); b.querySelector('span').textContent = 'Stop'; sound.src = b.dataset.sound; count('Play: ' + b.dataset.name);
     sound.play().catch(e => { if (e.name !== 'AbortError' && now === b) { stop(); b.querySelector('span').textContent = 'No sound'; } });
   }));
+  // The small pictures open large over the page. Without this script they are plain links to the large picture.
+  const big = document.querySelector('.big'), view = big.querySelector('.view'), shot = big.querySelector('img');
+  document.querySelectorAll('.zoom').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !big.showModal) return;
+    const small = a.querySelector('img'), said = a.parentElement.querySelector('figcaption').textContent; e.preventDefault();
+    shot.removeAttribute('src'); shot.width = 1980; shot.height = 1290; shot.src = a.href; shot.alt = small.alt; big.querySelector('p').textContent = said;
+    big.showModal(); view.scrollTo(0, 0); count('Enlarged: ' + said);
+  }));
+  big.addEventListener('click', e => { if (!e.target.closest('.bar') || e.target.closest('button')) big.close(); });
   // An instrument counts as looked at once it has been across the middle of the window for three seconds.
   if ('IntersectionObserver' in window) {
     const waits = new Map(), watch = new IntersectionObserver(list => list.forEach(({ target: t, isIntersecting: here }) => {
